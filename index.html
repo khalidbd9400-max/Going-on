@@ -89,31 +89,31 @@ button:hover {
     <h2>স্বাগতম বাড়া</h2>
     <input type="text" id="username" placeholder="এখানে নাম লেখ...">
     <br>
-    <button onclick="goToPage2()">নিসা থাকলে চালিয়ে যান</button>
+    <button onclick="goToPage2()"নিসা থাকলি চালিয়ে যা </button>
 </div>
 
 <!-- PAGE 2: 10 টা অপশন -->
 <div class="box page" id="page2">
-    <h2>স্বাগতম<span id="nameShow"></span>!</h2>
+    <h2>স্বাগতম <span id="nameShow"></span>!</h2>
     <p>একটি গল্প বেছে নিন:</p>
 
-    <button class="option-btn" onclick="showStory(1)">1. আপনার নুনুর সাইজ যাচাই করুন</button>
-    <button class="option-btn" onclick="showStory(2)">2. আপনার বিয়ে হবে কি তা দেখুন</button>
-    <button class="option-btn" onclick="showStory(3)">3. আপনি ছোট বেলায় কেমন ছিলেন তা দেখুন</button>
-    <button class="option-btn" onclick="showStory(4)">4. আপনি বড় হয়ে কি হবেন তা দেখুন</button>
-    <button class="option-btn" onclick="showStory(5)">5. নুনু বড় করার উপায় দেখুন</button>
-    <button class="option-btn" onclick="showStory(6)">6. বিয়ে করলে যে যে সুবিধা পাবেন</button>
-    <button class="option-btn" onclick="showStory(7)">7. আপনি আপনার এলাকার কত নাম্বার চুদু তা দেখুন</button>
-    <button class="option-btn" onclick="showStory(8)">8. আপনি বিয়ে করলে বউয়ের সাথে পারবেন কি না তা দেখুন</button>
-    <button class="option-btn" onclick="showStory(9)">9. সতর্কতা</button>
-    <button class="option-btn" onclick="showStory(10)">10. বিশেষ দ্রষ্টব্য</button>
+    <button class="option-btn" onclick="showStory(1)">1. ভূতের বাড়ি</button>
+    <button class="option-btn" onclick="showStory(2)">2. মহাকাশ যাত্রা</button>
+    <button class="option-btn" onclick="showStory(3)">3. হারানো ধন</button>
+    <button class="option-btn" onclick="showStory(4)">4. জাদুর আয়না</button>
+    <button class="option-btn" onclick="showStory(5)">5. রোবট বিদ্রোহ</button>
+    <button class="option-btn" onclick="showStory(6)">6. টাইম মেশিন</button>
+    <button class="option-btn" onclick="showStory(7)">7. সমুদ্রের নিচে</button>
+    <button class="option-btn" onclick="showStory(8)">8. ড্রাগনের গুহা</button>
+    <button class="option-btn" onclick="showStory(9)">9. হ্যাকারের মিশন</button>
+    <button class="option-btn" onclick="showStory(10)">10. শেষ প্রান্ত</button>
 </div>
 
 <!-- PAGE 3: গল্প দেখানোর পেজ -->
 <div class="box page" id="page3">
     <h2 id="storyTitle"></h2>
     <div class="story" id="storyText"></div>
-    <div class="back" onclick="goToPage2()">← পিছনে আসতে নিজের পাছায় চড় মারুন</div>
+    <div class="back" onclick="goToPage2()">← আবার অপশনে ফিরে যান</div>
 </div>
 
 <script>
@@ -133,16 +133,16 @@ function goToPage2(){
 // Page 2 থেকে Page 3 তে গল্প দেখানো
 function showStory(num){
     const stories = {
-        1: {title: "নুনুর সাইজ", text: `বাপ ${userName} তুমি শেষ। সারারাত যেগে মোবাইল দেখো..!  আর ওইসবও দেখো নাই শুনি.. তুমি যেটা ভাবছো আমি ওইটাই বলছি`},
-        2: {title: "বিয়ে", text: `আব্বা ${userName} তোমার জন্য বিয়ে হারাম। যার মেশিনে জোর নাই,, তার বিয়ে করার কোনো যোগ্যতা নাই`},
-        3: {title: "ছোট বেলা", text: `হোল ${userKHALID তুমি ছোট বেলায় চুদু ছিলে। তুমি নুনুই হাত দিয়ে এলাকার ভিতর দিয়ে ঘুরে বেড়াতে।`},
-        4: {title: "বড় হলে", text: `শেগ্যুমারানি ${userName},, তুই বড় হয়ি শোর রেখি খাবি। তোর ভবিষ্যত অন্ধকার`},
-        5: {title: "নুনু", text: `আবালচুদা ${userName},, তুই কিরাম করি ভাবলি তোর হোল বড় হবে..?  🤭 তুই শেষ..! তবুও হোল বড় করতে চাইলি ময়নদ্দির কাছে যেতে পারিস`},
-        6: {title: "বিয়ের সুবিধা", text: `আব্বা ${userName},, বিয়েতে প্রচুর সুবিধা । কিন্তু যদি খেলতে না পরো..!! 🤭 তাইলে বুঝবা বিয়ের ফল 🙂। `},
-        7: {title: "চুদু", text: `${userName} তুই নিসন্দেহে পাড়ার ৭ নাম্বার চুদু..!😂 ৭০০ চুদুর মধ্যি তুই `},
-        8: {title: "বিয়ের পর", text: `শোন ${userName} আমি ১০০% শিওর তুই বিয়ের পর বউয়ের সাথে পারবি নি। মানে মারামারি করি..! 🤭 আর তুই যেটা ভাবছিলি সেটাও..!🙂 সুতরাং ${userName},,, তুমি তোমার ভাই / বন্ধুদের খেতে দাও,, তাদের দোয়ার তোমার উপরে পড়বে `},
-        9: {title: "সতর্কতা", text: `${userName},,, তুমি ভালো হয়ে যাও। ভালো হতে গেলে পয়সা লাগে না। সুতারাং একটাই কথা বলবো,, গু খা মানুষ হ `},
-        10: {title: "বিশেষ দ্রষ্টব্য", text: ` ভাইয়া ${userName}। দয়া করে কিছু মনে করবেন না। এতসময় যেগুলো দেখছেন সবগুলো সবকিছু মজা করার জন্য ছিলো। সুতরাং কথাগুলো সিরিয়াসলি নিবেন না।  SORRY FOR EVERYTHING __ ORDINARY KHALID `}
+        1: {title: "ভূতের বাড়ি", text: `${userName} এক রাতে পুরান বাড়িতে ঢুকলো। হঠাৎ দরজা বন্ধ! জানালা দিয়ে কেউ তাকিয়ে আছে...`},
+        2: {title: "মহাকাশ যাত্রা", text: `${userName} রকেটে চড়ে মঙ্গলে গেল। সেখানে এলিয়েন বন্ধু পেল। তারা একসাথে গ্যালাক্সি ঘুরলো!`},
+        3: {title: "হারানো ধন", text: `${userName} ম্যাপ পেয়ে গুপ্তধন খুঁজতে গেল। শেষে দেখলো ধনটা হলো বন্ধুত্ব আর স্মৃতি।`},
+        4: {title: "জাদুর আয়না", text: `আয়নায় ${userName} নিজের ভবিষ্যৎ দেখলো। সে একজন বড় প্রোগ্রামার হবে!`},
+        5: {title: "রোবট বিদ্রোহ", text: `রোবটরা দুনিয়া দখল করেছে। ${userName} একমাত্র হ্যাকার যে তাদের থামাতে পারে।`},
+        6: {title: "টাইম মেশিন", text: `${userName} 100 বছর আগে গেল। সেখানে দাদুর সাথে দেখা হলো। ইতিহাস বদলে গেল!`},
+        7: {title: "সমুদ্রের নিচে", text: `${userName} ডুবুরি হয়ে সমুদ্রের নিচে রাজ্য খুঁজে পেল। জলপরীরা তাকে স্বাগত জানালো।`},
+        8: {title: "ড্রাগনের গুহা", text: `ড্রাগন ${userName} কে তাড়া করলো। কিন্তু ${userName} বন্ধুত্ব করে ফেললো। এখন তারা টিম!`},
+        9: {title: "হ্যাকারের মিশন", text: `${userName} NASA হ্যাক করলো... শুধু মজা করার জন্য। তারপর NASA তাকে চাকরি দিলো!`},
+        10: {title: "শেষ প্রান্ত", text: `এটাই শেষ গল্প ${userName}। কিন্তু তোমার গল্প এখানেই শেষ না। তুমি নিজেই নিজের গল্প লিখো!`}
     };
 
     document.getElementById("storyTitle").innerText = stories[num].title;
