@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+body {
+    background: #0a0a0a;
+    color: #00FF88;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.box {
+    background: rgba(0, 0, 0, 0.9);
+    border: 2px solid #00FF88;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #00FF88;
+    width: 500px;
+}
+
+input {
+    width: 80%;
+    padding: 12px;
+    margin: 15px 0;
+    background: #000;
+    border: 1px solid #00FF88;
+    color: #00FF88;
+    font-size: 16px;
+}
+
+button {
+    padding: 12px 30px;
+    background: #00FF88;
+    color: #000;
+    border: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+button:hover {
+    background: #000;
+    color: #00FF88;
+    border: 1px solid #00FF88;
+}
+
+/* 2য় পেজের অপশন গুলা */
+.option-btn {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    background: #000;
+    color: #00FF88;
+    border: 1px solid #00FF88;
+}
+.option-btn:hover {
+    background: #00FF88;
+    color: #000;
+}
+
+/* 3য় পেজের গল্প */
+.story {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* পেজ লুকানোর জন্য */
+.page { display: none; }
+.active { display: block; }
+
+.back {
+    margin-top: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: নাম লেখার পেজ -->
+<div class="box page active" id="page1">
+    <h2>স্বাগতম বাড়া</h2>
+    <input type="text" id="username" placeholder="এখানে নাম লেখ...">
+    <br>
+    <button onclick="goToPage2()">নিসা থাকলে চালিয়ে যান</button>
+</div>
+
+<!-- PAGE 2: 10 টা অপশন -->
+<div class="box page" id="page2">
+    <h2>স্বাগতম <span id="nameShow"></span>!</h2>
+    <p>একটি গল্প বেছে নিন:</p>
+
+    <button class="option-btn" onclick="showStory(1)">1. আপনার নুনুর সাইজ যাচাই করুন</button>
+    <button class="option-btn" onclick="showStory(2)">2. আপনার বিয়ে হবে কি তা দেখুন</button>
+    <button class="option-btn" onclick="showStory(3)">3. আপনি ছোট বেলায় কেমন ছিলেন তা দেখুন</button>
+    <button class="option-btn" onclick="showStory(4)">4. আপনি বড় হয়ে কি হবেন তা দেখুন</button>
+    <button class="option-btn" onclick="showStory(5)">5. নুনু বড় করার উপায় দেখুন</button>
+    <button class="option-btn" onclick="showStory(6)">6. বিয়ে করলে যে যে সুবিধা পাবেন</button>
+    <button class="option-btn" onclick="showStory(7)">7. আপনি আপনার এলাকার কত নাম্বার চুদু তা দেখুন</button>
+    <button class="option-btn" onclick="showStory(8)">8. আপনি বিয়ে করলে বউয়ের সাথে পারবেন কি না তা দেখুন</button>
+    <button class="option-btn" onclick="showStory(9)">9. সতর্কতা</button>
+    <button class="option-btn" onclick="showStory(10)">10. বিশেষ দ্রষ্টব্য</button>
+</div>
+
+<!-- PAGE 3: গল্প দেখানোর পেজ -->
+<div class="box page" id="page3">
+    <h2 id="storyTitle"></h2>
+    <div class="story" id="storyText"></div>
+    <div class="back" onclick="goToPage2()">← পিছনে আসতে নিজের পাছায় চড় মারুন</div>
+</div>
+
+<script>
+let userName = "";
+
+// Page 1 থেকে Page 2 তে যাওয়া
+function goToPage2(){
+    userName = document.getElementById("username").value;
+    if(userName === ""){
+        alert("আগে নাম লিখুন!");
+        return;
+    }
+    document.getElementById("nameShow").innerText = userName;
+    changePage("page2");
+}
+
+// Page 2 থেকে Page 3 তে গল্প দেখানো
+function showStory(num){
+    const stories = {
+        1: {title: "নুনুর সাইজ", text: `বাপ ${userName} তুমি শেষ। সারারাত যেগে মোবাইল দেখো..!  আর ওইসবও দেখো নাই শুনি.. তুমি যেটা ভাবছো আমি ওইটাই বলছি`},
+        2: {title: "বিয়ে", text: `আব্বা ${userName} তোমার জন্য বিয়ে হারাম। যার মেশিনে জোর নাই,, তার বিয়ে করার কোনো যোগ্যতা নাই`},
+        3: {title: "ছোট বেলা", text: `হোল ${userKHALID তুমি ছোট বেলায় চুদু ছিলে। তুমি নুনুই হাত দিয়ে এলাকার ভিতর দিয়ে ঘুরে বেড়াতে।`},
+        4: {title: "বড় হলে", text: `শেগ্যুমারানি ${userName},, তুই বড় হয়ি শোর রেখি খাবি। তোর ভবিষ্যত অন্ধকার`},
+        5: {title: "নুনু", text: `আবালচুদা ${userName},, তুই কিরাম করি ভাবলি তোর হোল বড় হবে..?  🤭 তুই শেষ..! তবুও হোল বড় করতে চাইলি ময়নদ্দির কাছে যেতে পারিস`},
+        6: {title: "বিয়ের সুবিধা", text: `আব্বা ${userName},, বিয়েতে প্রচুর সুবিধা । কিন্তু যদি খেলতে না পরো..!! 🤭 তাইলে বুঝবা বিয়ের ফল 🙂। `},
+        7: {title: "চুদু", text: `${userName} তুই নিসন্দেহে পাড়ার ৭ নাম্বার চুদু..!😂 ৭০০ চুদুর মধ্যি তুই `},
+        8: {title: "বিয়ের পর", text: `শোন ${userName} আমি ১০০% শিওর তুই বিয়ের পর বউয়ের সাথে পারবি নি। মানে মারামারি করি..! 🤭 আর তুই যেটা ভাবছিলি সেটাও..!🙂 সুতরাং ${userName},,, তুমি তোমার ভাই / বন্ধুদের খেতে দাও,, তাদের দোয়ার তোমার উপরে পড়বে `},
+        9: {title: "সতর্কতা", text: `${userName},,, তুমি ভালো হয়ে যাও। ভালো হতে গেলে পয়সা লাগে না। সুতারাং একটাই কথা বলবো,, গু খা মানুষ হ `},
+        10: {title: "বিশেষ দ্রষ্টব্য", text: ` ভাইয়া ${userName}। দয়া করে কিছু মনে করবেন না। এতসময় যেগুলো দেখছেন সবগুলো সবকিছু মজা করার জন্য ছিলো। সুতরাং কথাগুলো সিরিয়াসলি নিবেন না।  SORRY FOR EVERYTHING __ ORDINARY KHALID `}
+    };
+
+    document.getElementById("storyTitle").innerText = stories[num].title;
+    document.getElementById("storyText").innerText = stories[num].text;
+    changePage("page3");
+}
+
+// পেজ Change করার Function
+function changePage(pageId){
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    document.getElementById(pageId).classList.add("active");
+}
+</script>
+
+</body>
+</html>
